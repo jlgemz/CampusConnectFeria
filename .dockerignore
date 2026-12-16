@@ -1,0 +1,13 @@
+.git
+.github
+*.zip
+_tmp_api
+backend/.env
+backend/.phpunit.result.cache
+backend/vendor
+backend/node_modules
+backend/storage/logs/*.log
+frontend/.dart_tool
+frontend/build
+frontend/.idea
+frontend/.widget_preview
