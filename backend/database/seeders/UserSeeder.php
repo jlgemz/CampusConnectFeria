@@ -43,16 +43,6 @@ class UserSeeder extends Seeder
         );
 
         User::firstOrCreate(
-            ['email' => 'jaygimenez@university.edu'],
-            [
-                'name' => 'Jay Gimenez',
-                'password' => '12345678',
-                'student_id' => '2021-00999',
-                'role' => 'student',
-            ]
-        );
-
-        User::firstOrCreate(
             ['email' => 'msantos@university.edu'],
             [
                 'name' => 'Prof. Maria Santos',

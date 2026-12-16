@@ -109,13 +109,6 @@ class _StudentListScreenState extends ConsumerState<StudentListScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Students'),
-        actions: [
-          IconButton(
-            tooltip: 'Add student',
-            onPressed: () => context.push('/students/new'),
-            icon: const Icon(Icons.person_add_alt_1),
-          ),
-        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(64),
           child: Padding(
@@ -190,6 +183,16 @@ class _StudentListScreenState extends ConsumerState<StudentListScreen> {
             ),
         ],
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push('/students/new'),
+        tooltip: 'Add student',
+        icon: const Icon(Icons.person_add_alt_1_rounded),
+        label: const Text('Add Student'),
+        elevation: 3,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
     );
   }
 
@@ -238,7 +241,7 @@ class _StudentListScreenState extends ConsumerState<StudentListScreen> {
     return ListView.builder(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 88),
       itemCount: state.students.length + (state.isLoadingMore ? 1 : 0),
       itemBuilder: (context, index) {
         if (index == state.students.length) {
