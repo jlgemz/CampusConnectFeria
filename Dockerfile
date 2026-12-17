@@ -2,10 +2,10 @@
 FROM ghcr.io/cirruslabs/flutter:stable AS frontend-builder
 WORKDIR /app/frontend
 
-COPY frontend/pubspec.yaml frontend/pubspec.lock ./
+COPY ["Campusconnect flutter/pubspec.yaml", "Campusconnect flutter/pubspec.lock", "./"]
 RUN flutter pub get
 
-COPY frontend/ ./
+COPY ["Campusconnect flutter/", "./"]
 RUN flutter build web --release
 
 # Stage 2: Laravel Backend + Nginx + PHP-FPM
@@ -42,7 +42,7 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
 
-COPY backend/ ./
+COPY ["Campusconnect-api/", "./"]
 RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
 COPY --from=frontend-builder /app/frontend/build/web ./public/web

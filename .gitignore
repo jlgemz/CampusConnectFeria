@@ -1,12 +1,12 @@
 *.zip
 _tmp_api/
-backend/.env
-backend/vendor/
-backend/node_modules/
-backend/storage/*.key
-backend/database/*.sqlite
-backend/public/web/
-frontend/.dart_tool/
-frontend/build/
-frontend/.idea/
-frontend/.widget_preview/
+Campusconnect-api/.env
+Campusconnect-api/vendor/
+Campusconnect-api/node_modules/
+Campusconnect-api/storage/*.key
+Campusconnect-api/database/*.sqlite
+Campusconnect-api/public/web/
+Campusconnect flutter/.dart_tool/
+Campusconnect flutter/build/
+Campusconnect flutter/.idea/
+Campusconnect flutter/.widget_preview/
